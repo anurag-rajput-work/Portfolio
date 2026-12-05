@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   FaReact, FaNodeJs, FaDocker, FaGitAlt, FaLinux, FaHtml5, FaCss3Alt,
 } from "react-icons/fa";
@@ -13,8 +13,7 @@ import { MdLocationOn } from "react-icons/md";
 const skillCategories = [
   {
     label: "Languages",
-    icon: <HiCode />,
-    color: "violet",
+    icon: <HiCode className="icon-md" />,
     skills: [
       { icon: <DiPython />, name: "Python" },
       { icon: <SiJavascript />, name: "JavaScript" },
@@ -24,8 +23,7 @@ const skillCategories = [
   },
   {
     label: "Frontend",
-    icon: <FaReact />,
-    color: "cyan",
+    icon: <FaReact className="icon-md" />,
     skills: [
       { icon: <FaHtml5 />, name: "HTML" },
       { icon: <FaCss3Alt />, name: "CSS" },
@@ -35,8 +33,7 @@ const skillCategories = [
   },
   {
     label: "Backend",
-    icon: <FaNodeJs />,
-    color: "green",
+    icon: <FaNodeJs className="icon-md" />,
     skills: [
       { icon: <SiDjango />, name: "Django" },
       { icon: <FaNodeJs />, name: "Node.js" },
@@ -45,8 +42,7 @@ const skillCategories = [
   },
   {
     label: "Database",
-    icon: <SiMongodb />,
-    color: "orange",
+    icon: <SiMongodb className="icon-md" />,
     skills: [
       { icon: <SiMysql />, name: "MySQL" },
       { icon: <SiMongodb />, name: "MongoDB" },
@@ -55,8 +51,7 @@ const skillCategories = [
   },
   {
     label: "Tools & DevOps",
-    icon: <FaDocker />,
-    color: "pink",
+    icon: <FaDocker className="icon-md" />,
     skills: [
       { icon: <FaDocker />, name: "Docker" },
       { icon: <FaGitAlt />, name: "Git" },
@@ -65,34 +60,6 @@ const skillCategories = [
     ],
   },
 ];
-
-const colorMap = {
-  violet: {
-    badge: "text-violet-400 border-violet-500/30 bg-violet-500/10",
-    icon: "text-violet-400",
-    hover: "hover:border-violet-400/50 hover:bg-violet-500/10",
-  },
-  cyan: {
-    badge: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
-    icon: "text-cyan-400",
-    hover: "hover:border-cyan-400/50 hover:bg-cyan-500/10",
-  },
-  green: {
-    badge: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-    icon: "text-emerald-400",
-    hover: "hover:border-emerald-400/50 hover:bg-emerald-500/10",
-  },
-  orange: {
-    badge: "text-orange-400 border-orange-500/30 bg-orange-500/10",
-    icon: "text-orange-400",
-    hover: "hover:border-orange-400/50 hover:bg-orange-500/10",
-  },
-  pink: {
-    badge: "text-pink-400 border-pink-500/30 bg-pink-500/10",
-    icon: "text-pink-400",
-    hover: "hover:border-pink-400/50 hover:bg-pink-500/10",
-  },
-};
 
 const Experiences = [
   {
@@ -105,113 +72,97 @@ const Experiences = [
   },
 ];
 
-const Skill = ({ icon, name, color }) => {
-  const c = colorMap[color] || colorMap.violet;
-  return (
-    <div
-      className={`flex items-center gap-2 px-3 py-2 bg-white/3 border border-white/8 rounded-lg
-                  ${c.hover} transition-all duration-200 cursor-default group`}
-    >
-      <span className={`text-lg ${c.icon} group-hover:scale-110 transition-transform`}>{icon}</span>
-      <span className="text-sm text-gray-300 font-medium">{name}</span>
-    </div>
-  );
-};
+const Skill = ({ icon, name }) => (
+  <div className="flex items-center gap-2 px-3 py-2 bg-bg-elevated border border-border rounded-lg hover:border-border-hover hover:bg-card-hover transition-all duration-200 cursor-default group">
+    <span className="text-lg text-fg-muted group-hover:text-fg transition-colors">{icon}</span>
+    <span className="text-sm text-fg font-medium mono">{name}</span>
+  </div>
+);
 
 function About() {
   return (
-    <div className="relative w-full min-h-screen bg-[#020208] text-white overflow-hidden">
-      {/* Faint background orbs */}
+    <section id="about" className="relative w-full bg-bg text-fg overflow-hidden bg-texture py-20 lg:py-32">
+      {/* Single subtle accent orb */}
       <div
-        className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%)" }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)" }}
+        className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(251,191,36,0.04) 0%, transparent 70%)" }}
       />
 
-      <section className="relative max-w-5xl mx-auto px-6 py-28">
+      <div className="relative container">
 
         {/* ── Page Title ── */}
-        <div className="mb-16 text-center">
-          <p className="text-xs tracking-[0.3em] uppercase text-violet-400 mb-3">About Me</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold gradient-text mb-4">Skills & Experience</h1>
-          <p className="text-gray-500 max-w-xl mx-auto text-sm leading-relaxed">
+        <div className="mb-16 text-center animate-fade-up">
+          <p className="text-caption text-accent mb-3">About Me</p>
+          <h1 className="text-h1 text-fg mb-4">Skills &amp; Experience</h1>
+          <p className="text-body text-fg-muted max-w-xl mx-auto">
             A quick snapshot of my technical toolkit and professional journey so far.
           </p>
         </div>
 
         {/* ── Skills ── */}
-        <div className="mb-24">
+        <div className="mb-20 animate-fade-up delay-1">
           <div className="flex items-center gap-3 mb-10">
-            <span className="w-8 h-8 rounded-lg btn-glow flex items-center justify-center">
-              <HiChip className="text-white text-sm" />
+            <span className="w-10 h-10 rounded-lg bg-accent-dim flex items-center justify-center text-accent">
+              <HiChip className="icon-lg" />
             </span>
             <div>
-              <p className="text-xs text-gray-500 uppercase tracking-widest">What I Know</p>
-              <h2 className="text-2xl font-bold">Technical Skills</h2>
+              <p className="text-caption text-fg-subtle">What I Know</p>
+              <h2 className="text-h2 text-fg">Technical Skills</h2>
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((cat) => {
-              const c = colorMap[cat.color];
-              return (
-                <div
-                  key={cat.label}
-                  className="glass rounded-2xl p-6 border border-white/8 glass-hover"
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className={`w-7 h-7 rounded-md flex items-center justify-center text-sm border ${c.badge}`}>
-                      {cat.icon}
-                    </span>
-                    <h3 className={`font-semibold text-sm ${c.icon}`}>{cat.label}</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {cat.skills.map((s) => (
-                      <Skill key={s.name} icon={s.icon} name={s.name} color={cat.color} />
-                    ))}
-                  </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {skillCategories.map((cat) => (
+              <div key={cat.label} className="card p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="w-9 h-9 rounded-md flex items-center justify-center bg-bg-elevated border border-border text-fg-muted">
+                    {cat.icon}
+                  </span>
+                  <h3 className="font-semibold text-sm text-fg">{cat.label}</h3>
                 </div>
-              );
-            })}
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((s) => (
+                    <Skill key={s.name} icon={s.icon} name={s.name} />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* ── Experience ── */}
-        <div>
+        <div className="animate-fade-up delay-2">
           <div className="flex items-center gap-3 mb-10">
-            <span className="w-8 h-8 rounded-lg btn-glow flex items-center justify-center">
-              <HiBriefcase className="text-white text-sm" />
+            <span className="w-10 h-10 rounded-lg bg-accent-dim flex items-center justify-center text-accent">
+              <HiBriefcase className="icon-lg" />
             </span>
             <div>
-              <p className="text-xs text-gray-500 uppercase tracking-widest">Career</p>
-              <h2 className="text-2xl font-bold">Work Experience</h2>
+              <p className="text-caption text-fg-subtle">Career</p>
+              <h2 className="text-h2 text-fg">Work Experience</h2>
             </div>
           </div>
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-violet-500/60 via-cyan-500/40 to-transparent" />
+            <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-accent/30 via-border to-transparent" />
 
             <div className="space-y-8 pl-12">
               {Experiences.map((exp, index) => (
                 <div key={index} className="relative group">
                   {/* Dot */}
-                  <div className="absolute -left-[2.15rem] top-6 w-3 h-3 rounded-full bg-violet-500 border-2 border-[#020208] shadow-lg shadow-violet-500/40 group-hover:scale-125 transition-transform" />
+                  <div className="absolute -left-[2.2rem] top-6 w-3 h-3 rounded-full bg-accent border-2 border-bg shadow-lg shadow-accent/20 group-hover:scale-125 transition-transform" />
 
-                  <div className="glass rounded-2xl p-6 border border-white/8 glass-hover">
+                  <div className="card p-6">
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                       <div>
-                        <h3 className="text-base font-semibold text-white">{exp.Jobrole}</h3>
-                        <p className="text-violet-400 text-sm font-medium">{exp.Company}</p>
+                        <h3 className="text-base font-semibold text-fg">{exp.Jobrole}</h3>
+                        <p className="text-accent text-sm font-medium mono">{exp.Company}</p>
                       </div>
-                      <div className="text-right text-xs text-gray-500 space-y-0.5">
-                        <p className="text-gray-400 font-medium">{exp.Duration}</p>
+                      <div className="text-right text-xs text-fg-subtle space-y-0.5">
+                        <p className="text-fg-muted font-medium mono">{exp.Duration}</p>
                         <p className="flex items-center justify-end gap-1">
-                          <MdLocationOn className="inline text-cyan-400" />
-                          {exp.Location}
+                          <MdLocationOn className="icon-sm text-fg-subtle" />
+                          <span className="mono">{exp.Location}</span>
                         </p>
                       </div>
                     </div>
@@ -220,8 +171,8 @@ function About() {
                       {exp.Description.split(". ")
                         .filter(Boolean)
                         .map((point, i) => (
-                          <li key={i} className="flex gap-2 text-sm text-gray-400 leading-relaxed">
-                            <span className="text-violet-400 mt-0.5 flex-shrink-0">▸</span>
+                          <li key={i} className="flex gap-2 text-sm text-fg-muted leading-relaxed">
+                            <span className="text-accent mt-0.5 flex-shrink-0 mono">▸</span>
                             <span>{point.replace(/\.$/, "")}.</span>
                           </li>
                         ))}
@@ -233,8 +184,8 @@ function About() {
           </div>
         </div>
 
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
